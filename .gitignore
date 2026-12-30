@@ -1,0 +1,63 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+
+# Node / React
+node_modules/
+frontend/dist/
+frontend/build/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets and model artifacts (do not commit private or large raw data)
+data/raw/
+ml/*/data/*.csv
+ml/*/data/*.parquet
+ml/*/data/*.zip
+ml/*/data/*.tar.gz
+ml/*/outputs/*.pt
+ml/*/outputs/*.pth
+ml/*/outputs/*.onnx
+!data/sample/.gitkeep
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
