@@ -1,0 +1,13 @@
+external_ref,title,asset_name,asset_type,environment,criticality,severity,cvss_like_score,business_impact,estimated_hours,status,depends_on_ref,notes
+SYN-VULN-001,Outdated OpenSSH on lab jump host,lab-bastion-01,server,production,5,critical,9.1,9.0,4.0,open,,Synthetic demo finding; prioritize with MFA check.
+SYN-VULN-002,Missing MFA enforcement on admin portal,identity-portal,web_app,production,5,critical,9.0,9.5,6.0,open,,Synthetic demo finding; high organizational impact.
+SYN-VULN-003,Unpatched PostgreSQL minor release,records-db-01,database,production,5,high,8.2,9.2,8.0,open,,Synthetic demo finding; schedule maintenance window.
+SYN-VULN-004,Default TLS 1.0/1.1 still enabled,student-portal,web_app,production,4,high,7.5,7.8,3.0,open,,Synthetic demo finding; quick configuration hardening.
+SYN-VULN-005,Verbose stack traces in staging API,api-staging-01,web_app,staging,2,medium,5.3,3.5,2.0,open,,Synthetic demo finding; disable debug output.
+SYN-VULN-006,Overly permissive SMB share on file server,dept-files-01,server,production,4,high,8.0,8.2,5.0,open,,Synthetic demo finding; enforce least privilege.
+SYN-VULN-007,Legacy Python runtime on report worker,report-worker-01,server,production,3,high,7.4,6.5,6.0,open,,Synthetic demo finding; prerequisite for library upgrades.
+SYN-VULN-008,Outdated web framework dependency,report-worker-01,server,production,3,medium,6.8,6.0,3.0,open,SYN-VULN-007,Synthetic demo finding; requires runtime upgrade first.
+SYN-VULN-009,Missing security headers on info site,public-docs-web,web_app,production,2,low,3.8,3.0,1.5,open,,Synthetic demo finding; add CSP and HSTS headers.
+SYN-VULN-010,Unencrypted backup staging volume,backup-node-01,server,production,5,high,8.4,8.9,7.0,open,,Synthetic demo finding; enable encryption at rest.
+SYN-VULN-011,Stale privileged account in CS lab,cs-lab-gw-01,network_device,academic,3,high,7.6,6.8,1.0,open,,Synthetic demo finding; disable after owner confirmation.
+SYN-VULN-012,Weak SNMP community string on test switch,test-switch-02,network_device,lab,1,medium,5.9,2.8,2.0,open,,Synthetic demo finding; isolated lab switch.
