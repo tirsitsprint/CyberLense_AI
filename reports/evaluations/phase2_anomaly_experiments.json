@@ -1,0 +1,3585 @@
+{
+  "experiment_group": "phase2_anomaly_and_sparsity",
+  "dataset_name": "synthetic_network_activity_v1",
+  "dataset_source": "Generated deterministically by ml/anomaly_detection/src/run_experiment.py",
+  "disclaimer": "Synthetic dataset for educational defensive testing. High reconstruction error indicates deviation from baseline patterns and is NOT proof of an attack.",
+  "random_seed": 42,
+  "splits": {
+    "train_normal_only": 2160,
+    "validation_total": 900,
+    "validation_anomalies": 180,
+    "test_total": 900,
+    "test_anomalies": 180
+  },
+  "package_versions": {
+    "python": "3.11.9",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.4.6"
+  },
+  "runs": [
+    {
+      "name": "dense_b8",
+      "experiment_type": "anomaly_dense",
+      "bottleneck_size": 8,
+      "sparsity_config": {
+        "dropout": 0.0,
+        "l1_lambda": 0.0
+      },
+      "parameter_count": 2034,
+      "threshold_value": 0.13966,
+      "threshold_method": "validation_normal_97th_percentile",
+      "metrics": {
+        "best_epoch": 43,
+        "val_normal_mse": 0.04696,
+        "test_normal_mse": 0.06178,
+        "test_anomaly_mse": 1895.35693,
+        "precision": 0.8531,
+        "recall": 1.0,
+        "f1": 0.9207,
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9966,
+        "false_positive_rate": 0.0431,
+        "confusion": {
+          "tp": 180,
+          "fp": 31,
+          "tn": 689,
+          "fn": 0
+        },
+        "latent_near_zero_ratio": 0.0088,
+        "val_latent_near_zero_ratio": 0.0093
+      },
+      "train_seconds": 11.5233,
+      "inference_ms_per_sample": 0.001638,
+      "sample_records": [
+        {
+          "record_ref": "NET-A-00038",
+          "reconstruction_error": 25611.76172,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 301.083,
+            "src_bytes": 3387744.9,
+            "dst_bytes": 3227.6,
+            "packet_count": 740.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.84,
+            "avg_packet_size": 1452.54,
+            "internal_ratio": 0.187,
+            "conn_error_rate": 0.0361
+          }
+        },
+        {
+          "record_ref": "NET-A-00082",
+          "reconstruction_error": 16537.05078,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 158.151,
+            "src_bytes": 2717393.5,
+            "dst_bytes": 2653.1,
+            "packet_count": 732.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.11,
+            "avg_packet_size": 1297.47,
+            "internal_ratio": 0.066,
+            "conn_error_rate": 0.0615
+          }
+        },
+        {
+          "record_ref": "NET-A-00014",
+          "reconstruction_error": 16088.04883,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 314.809,
+            "src_bytes": 2705785.6,
+            "dst_bytes": 13742.2,
+            "packet_count": 684.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.03,
+            "avg_packet_size": 1340.01,
+            "internal_ratio": 0.033,
+            "conn_error_rate": 0.1363
+          }
+        },
+        {
+          "record_ref": "NET-A-00230",
+          "reconstruction_error": 14332.93457,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 311.099,
+            "src_bytes": 2555517.1,
+            "dst_bytes": 10192.1,
+            "packet_count": 703.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.97,
+            "avg_packet_size": 1417.88,
+            "internal_ratio": 0.071,
+            "conn_error_rate": 0.0354
+          }
+        },
+        {
+          "record_ref": "NET-A-00134",
+          "reconstruction_error": 13625.09668,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 299.264,
+            "src_bytes": 2497022.5,
+            "dst_bytes": 14920.2,
+            "packet_count": 743.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 4.12,
+            "avg_packet_size": 1092.82,
+            "internal_ratio": 0.188,
+            "conn_error_rate": 0.0566
+          }
+        },
+        {
+          "record_ref": "NET-A-00246",
+          "reconstruction_error": 13177.92773,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 127.774,
+            "src_bytes": 2431678.3,
+            "dst_bytes": 17257.8,
+            "packet_count": 631.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.07,
+            "avg_packet_size": 1315.03,
+            "internal_ratio": 0.226,
+            "conn_error_rate": 0.029
+          }
+        },
+        {
+          "record_ref": "NET-A-00150",
+          "reconstruction_error": 13150.6748,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 179.039,
+            "src_bytes": 2434522.4,
+            "dst_bytes": 7633.8,
+            "packet_count": 742.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 4.35,
+            "avg_packet_size": 1367.38,
+            "internal_ratio": 0.191,
+            "conn_error_rate": 0.0467
+          }
+        },
+        {
+          "record_ref": "NET-A-00062",
+          "reconstruction_error": 11539.55176,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 103.187,
+            "src_bytes": 2270482.2,
+            "dst_bytes": 3161.3,
+            "packet_count": 717.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.29,
+            "avg_packet_size": 1217.49,
+            "internal_ratio": 0.217,
+            "conn_error_rate": 0.0767
+          }
+        },
+        {
+          "record_ref": "NET-A-00110",
+          "reconstruction_error": 11358.77441,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 106.579,
+            "src_bytes": 2251206.8,
+            "dst_bytes": 6780.3,
+            "packet_count": 606.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 0.73,
+            "avg_packet_size": 1293.92,
+            "internal_ratio": 0.043,
+            "conn_error_rate": 0.0821
+          }
+        },
+        {
+          "record_ref": "NET-A-00238",
+          "reconstruction_error": 11107.20312,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 294.336,
+            "src_bytes": 2253376.7,
+            "dst_bytes": 17558.3,
+            "packet_count": 502.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 0.58,
+            "avg_packet_size": 1412.13,
+            "internal_ratio": 0.009,
+            "conn_error_rate": 0.0269
+          }
+        },
+        {
+          "record_ref": "NET-A-00102",
+          "reconstruction_error": 11078.27539,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 390.265,
+            "src_bytes": 2257335.5,
+            "dst_bytes": 4879.9,
+            "packet_count": 730.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.62,
+            "avg_packet_size": 1096.78,
+            "internal_ratio": 0.2,
+            "conn_error_rate": 0.049
+          }
+        },
+        {
+          "record_ref": "NET-A-00142",
+          "reconstruction_error": 10175.95801,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 86.688,
+            "src_bytes": 2128490.1,
+            "dst_bytes": 10657.5,
+            "packet_count": 519.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 0.57,
+            "avg_packet_size": 1290.55,
+            "internal_ratio": 0.167,
+            "conn_error_rate": 0.0467
+          }
+        },
+        {
+          "record_ref": "NET-A-00094",
+          "reconstruction_error": 10118.04883,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 361.675,
+            "src_bytes": 2158464.6,
+            "dst_bytes": 10376.2,
+            "packet_count": 559.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.48,
+            "avg_packet_size": 1293.37,
+            "internal_ratio": 0.113,
+            "conn_error_rate": 0.1304
+          }
+        },
+        {
+          "record_ref": "NET-A-00310",
+          "reconstruction_error": 8781.94336,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 249.776,
+            "src_bytes": 2004638.1,
+            "dst_bytes": 15848.3,
+            "packet_count": 511.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.74,
+            "avg_packet_size": 1306.77,
+            "internal_ratio": 0.028,
+            "conn_error_rate": 0.0923
+          }
+        },
+        {
+          "record_ref": "NET-A-00186",
+          "reconstruction_error": 8741.87109,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 209.927,
+            "src_bytes": 1993770.0,
+            "dst_bytes": 16121.2,
+            "packet_count": 501.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 4.41,
+            "avg_packet_size": 1257.52,
+            "internal_ratio": 0.082,
+            "conn_error_rate": 0.0594
+          }
+        },
+        {
+          "record_ref": "NET-A-00358",
+          "reconstruction_error": 8673.68262,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 339.591,
+            "src_bytes": 1994645.8,
+            "dst_bytes": 4943.0,
+            "packet_count": 540.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 4.3,
+            "avg_packet_size": 1168.98,
+            "internal_ratio": 0.234,
+            "conn_error_rate": 0.044
+          }
+        },
+        {
+          "record_ref": "NET-A-00250",
+          "reconstruction_error": 8303.33398,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 64.402,
+            "src_bytes": 1919590.9,
+            "dst_bytes": 3800.7,
+            "packet_count": 596.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.45,
+            "avg_packet_size": 1282.28,
+            "internal_ratio": 0.004,
+            "conn_error_rate": 0.0751
+          }
+        },
+        {
+          "record_ref": "NET-A-00254",
+          "reconstruction_error": 7795.79004,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 277.863,
+            "src_bytes": 1893363.8,
+            "dst_bytes": 14726.5,
+            "packet_count": 485.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 0.8,
+            "avg_packet_size": 1415.96,
+            "internal_ratio": 0.052,
+            "conn_error_rate": 0.098
+          }
+        },
+        {
+          "record_ref": "NET-A-00202",
+          "reconstruction_error": 7734.45166,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 231.92,
+            "src_bytes": 1878919.5,
+            "dst_bytes": 7406.6,
+            "packet_count": 579.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 4.42,
+            "avg_packet_size": 1088.36,
+            "internal_ratio": 0.189,
+            "conn_error_rate": 0.0727
+          }
+        },
+        {
+          "record_ref": "NET-A-00294",
+          "reconstruction_error": 7529.12646,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 167.289,
+            "src_bytes": 1849367.3,
+            "dst_bytes": 9030.3,
+            "packet_count": 561.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 1.5,
+            "avg_packet_size": 1267.72,
+            "internal_ratio": 0.199,
+            "conn_error_rate": 0.04
+          }
+        },
+        {
+          "record_ref": "NET-A-00282",
+          "reconstruction_error": 7083.24512,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 92.394,
+            "src_bytes": 1780435.5,
+            "dst_bytes": 10348.9,
+            "packet_count": 509.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.68,
+            "avg_packet_size": 1449.75,
+            "internal_ratio": 0.014,
+            "conn_error_rate": 0.0689
+          }
+        },
+        {
+          "record_ref": "NET-A-00034",
+          "reconstruction_error": 6830.85254,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 327.849,
+            "src_bytes": 1775285.5,
+            "dst_bytes": 9093.6,
+            "packet_count": 641.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 3.96,
+            "avg_packet_size": 1136.57,
+            "internal_ratio": 0.177,
+            "conn_error_rate": 0.1349
+          }
+        },
+        {
+          "record_ref": "NET-A-00182",
+          "reconstruction_error": 6143.87549,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 138.133,
+            "src_bytes": 1670565.7,
+            "dst_bytes": 12777.1,
+            "packet_count": 697.2,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.19,
+            "avg_packet_size": 1263.42,
+            "internal_ratio": 0.241,
+            "conn_error_rate": 0.0616
+          }
+        },
+        {
+          "record_ref": "NET-A-00322",
+          "reconstruction_error": 6143.83838,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 310.983,
+            "src_bytes": 1684822.1,
+            "dst_bytes": 6864.7,
+            "packet_count": 511.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.24,
+            "avg_packet_size": 1052.36,
+            "internal_ratio": 0.159,
+            "conn_error_rate": 0.0974
+          }
+        },
+        {
+          "record_ref": "NET-A-00114",
+          "reconstruction_error": 5752.37793,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 82.804,
+            "src_bytes": 1600476.8,
+            "dst_bytes": 5104.5,
+            "packet_count": 395.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.25,
+            "avg_packet_size": 1416.49,
+            "internal_ratio": 0.148,
+            "conn_error_rate": 0.0315
+          }
+        },
+        {
+          "record_ref": "NET-A-00042",
+          "reconstruction_error": 5547.38721,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 279.345,
+            "src_bytes": 1600233.8,
+            "dst_bytes": 11712.1,
+            "packet_count": 618.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 1.0,
+            "hour_of_day": 1.55,
+            "avg_packet_size": 1386.48,
+            "internal_ratio": 0.196,
+            "conn_error_rate": 0.1363
+          }
+        },
+        {
+          "record_ref": "NET-A-00338",
+          "reconstruction_error": 5522.73975,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 146.781,
+            "src_bytes": 1589897.2,
+            "dst_bytes": 15359.1,
+            "packet_count": 569.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.95,
+            "avg_packet_size": 1250.56,
+            "internal_ratio": 0.161,
+            "conn_error_rate": 0.0636
+          }
+        },
+        {
+          "record_ref": "NET-A-00330",
+          "reconstruction_error": 5431.72949,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 258.673,
+            "src_bytes": 1586615.9,
+            "dst_bytes": 15995.4,
+            "packet_count": 583.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.3,
+            "avg_packet_size": 1086.63,
+            "internal_ratio": 0.151,
+            "conn_error_rate": 0.1402
+          }
+        },
+        {
+          "record_ref": "NET-A-00326",
+          "reconstruction_error": 5131.68262,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 398.804,
+            "src_bytes": 1543669.9,
+            "dst_bytes": 5529.8,
+            "packet_count": 491.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.31,
+            "avg_packet_size": 1410.1,
+            "internal_ratio": 0.222,
+            "conn_error_rate": 0.1195
+          }
+        },
+        {
+          "record_ref": "NET-A-00046",
+          "reconstruction_error": 4287.42578,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 285.525,
+            "src_bytes": 1403461.4,
+            "dst_bytes": 2361.8,
+            "packet_count": 558.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.14,
+            "avg_packet_size": 1175.05,
+            "internal_ratio": 0.003,
+            "conn_error_rate": 0.0835
+          }
+        },
+        {
+          "record_ref": "NET-N-00504",
+          "reconstruction_error": 0.00556,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 11.405,
+            "src_bytes": 6445.4,
+            "dst_bytes": 9423.9,
+            "packet_count": 37.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 15.29,
+            "avg_packet_size": 265.47,
+            "internal_ratio": 0.901,
+            "conn_error_rate": 0.0333
+          }
+        },
+        {
+          "record_ref": "NET-N-02395",
+          "reconstruction_error": 0.00755,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 10.398,
+            "src_bytes": 7754.9,
+            "dst_bytes": 13516.9,
+            "packet_count": 35.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 5.0,
+            "hour_of_day": 8.37,
+            "avg_packet_size": 373.91,
+            "internal_ratio": 0.742,
+            "conn_error_rate": 0.0188
+          }
+        },
+        {
+          "record_ref": "NET-N-01996",
+          "reconstruction_error": 0.08935,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 4.004,
+            "src_bytes": 9917.2,
+            "dst_bytes": 29044.3,
+            "packet_count": 42.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 14.42,
+            "avg_packet_size": 511.31,
+            "internal_ratio": 0.875,
+            "conn_error_rate": 0.0038
+          }
+        },
+        {
+          "record_ref": "NET-N-02434",
+          "reconstruction_error": 0.01844,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.449,
+            "src_bytes": 6088.1,
+            "dst_bytes": 15963.1,
+            "packet_count": 37.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 9.07,
+            "avg_packet_size": 372.8,
+            "internal_ratio": 0.823,
+            "conn_error_rate": 0.0033
+          }
+        },
+        {
+          "record_ref": "NET-N-03072",
+          "reconstruction_error": 0.01787,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.047,
+            "src_bytes": 9244.5,
+            "dst_bytes": 14208.9,
+            "packet_count": 34.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 16.98,
+            "avg_packet_size": 426.02,
+            "internal_ratio": 0.89,
+            "conn_error_rate": 0.1535
+          }
+        },
+        {
+          "record_ref": "NET-N-01958",
+          "reconstruction_error": 0.08017,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 6.551,
+            "src_bytes": 4963.3,
+            "dst_bytes": 18597.1,
+            "packet_count": 32.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 5.0,
+            "hour_of_day": 20.83,
+            "avg_packet_size": 419.79,
+            "internal_ratio": 0.593,
+            "conn_error_rate": 0.0522
+          }
+        },
+        {
+          "record_ref": "NET-N-01384",
+          "reconstruction_error": 0.00767,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 2.277,
+            "src_bytes": 4166.7,
+            "dst_bytes": 7240.8,
+            "packet_count": 27.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 17.71,
+            "avg_packet_size": 257.75,
+            "internal_ratio": 0.762,
+            "conn_error_rate": 0.0681
+          }
+        },
+        {
+          "record_ref": "NET-N-00894",
+          "reconstruction_error": 0.0044,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 10.209,
+            "src_bytes": 3454.2,
+            "dst_bytes": 3654.7,
+            "packet_count": 28.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 1.0,
+            "hour_of_day": 9.35,
+            "avg_packet_size": 228.85,
+            "internal_ratio": 0.61,
+            "conn_error_rate": 0.0301
+          }
+        },
+        {
+          "record_ref": "NET-N-00828",
+          "reconstruction_error": 0.03527,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 1.074,
+            "src_bytes": 5710.1,
+            "dst_bytes": 9807.1,
+            "packet_count": 31.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 13.76,
+            "avg_packet_size": 491.45,
+            "internal_ratio": 0.664,
+            "conn_error_rate": 0.056
+          }
+        },
+        {
+          "record_ref": "NET-N-02523",
+          "reconstruction_error": 0.0566,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 5.834,
+            "src_bytes": 7095.4,
+            "dst_bytes": 17840.1,
+            "packet_count": 30.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 13.82,
+            "avg_packet_size": 427.12,
+            "internal_ratio": 0.878,
+            "conn_error_rate": 0.0547
+          }
+        },
+        {
+          "record_ref": "NET-N-01683",
+          "reconstruction_error": 0.00637,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 13.056,
+            "src_bytes": 3003.8,
+            "dst_bytes": 7363.7,
+            "packet_count": 29.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 10.7,
+            "avg_packet_size": 279.58,
+            "internal_ratio": 0.732,
+            "conn_error_rate": 0.2351
+          }
+        },
+        {
+          "record_ref": "NET-N-03390",
+          "reconstruction_error": 0.05334,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 7.068,
+            "src_bytes": 11233.5,
+            "dst_bytes": 14086.3,
+            "packet_count": 25.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 12.31,
+            "avg_packet_size": 645.44,
+            "internal_ratio": 0.647,
+            "conn_error_rate": 0.0549
+          }
+        },
+        {
+          "record_ref": "NET-N-03365",
+          "reconstruction_error": 0.03124,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 7.167,
+            "src_bytes": 7916.4,
+            "dst_bytes": 16712.4,
+            "packet_count": 40.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 17.42,
+            "avg_packet_size": 305.73,
+            "internal_ratio": 0.762,
+            "conn_error_rate": 0.0802
+          }
+        },
+        {
+          "record_ref": "NET-N-03303",
+          "reconstruction_error": 0.01121,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.441,
+            "src_bytes": 7026.7,
+            "dst_bytes": 11206.8,
+            "packet_count": 29.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 5.45,
+            "avg_packet_size": 497.63,
+            "internal_ratio": 0.832,
+            "conn_error_rate": 0.0394
+          }
+        },
+        {
+          "record_ref": "NET-N-00652",
+          "reconstruction_error": 0.00334,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 2.621,
+            "src_bytes": 6026.8,
+            "dst_bytes": 10159.3,
+            "packet_count": 34.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 15.25,
+            "avg_packet_size": 297.36,
+            "internal_ratio": 0.763,
+            "conn_error_rate": 0.046
+          }
+        }
+      ]
+    },
+    {
+      "name": "dense_b3",
+      "experiment_type": "anomaly_dense",
+      "bottleneck_size": 3,
+      "sparsity_config": {
+        "dropout": 0.0,
+        "l1_lambda": 0.0
+      },
+      "parameter_count": 1869,
+      "threshold_value": 1.11248,
+      "threshold_method": "validation_normal_97th_percentile",
+      "metrics": {
+        "best_epoch": 45,
+        "val_normal_mse": 0.33904,
+        "test_normal_mse": 0.38846,
+        "test_anomaly_mse": 2228.50928,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1": 0.9091,
+        "roc_auc": 1.0,
+        "pr_auc": 0.9998,
+        "false_positive_rate": 0.05,
+        "confusion": {
+          "tp": 180,
+          "fp": 36,
+          "tn": 684,
+          "fn": 0
+        },
+        "latent_near_zero_ratio": 0.0196,
+        "val_latent_near_zero_ratio": 0.0293
+      },
+      "train_seconds": 11.4085,
+      "inference_ms_per_sample": 0.002514,
+      "sample_records": [
+        {
+          "record_ref": "NET-A-00038",
+          "reconstruction_error": 28461.40039,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 301.083,
+            "src_bytes": 3387744.9,
+            "dst_bytes": 3227.6,
+            "packet_count": 740.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.84,
+            "avg_packet_size": 1452.54,
+            "internal_ratio": 0.187,
+            "conn_error_rate": 0.0361
+          }
+        },
+        {
+          "record_ref": "NET-A-00082",
+          "reconstruction_error": 18903.14844,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 158.151,
+            "src_bytes": 2717393.5,
+            "dst_bytes": 2653.1,
+            "packet_count": 732.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.11,
+            "avg_packet_size": 1297.47,
+            "internal_ratio": 0.066,
+            "conn_error_rate": 0.0615
+          }
+        },
+        {
+          "record_ref": "NET-A-00014",
+          "reconstruction_error": 18358.87109,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 314.809,
+            "src_bytes": 2705785.6,
+            "dst_bytes": 13742.2,
+            "packet_count": 684.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.03,
+            "avg_packet_size": 1340.01,
+            "internal_ratio": 0.033,
+            "conn_error_rate": 0.1363
+          }
+        },
+        {
+          "record_ref": "NET-A-00230",
+          "reconstruction_error": 16629.80859,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 311.099,
+            "src_bytes": 2555517.1,
+            "dst_bytes": 10192.1,
+            "packet_count": 703.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.97,
+            "avg_packet_size": 1417.88,
+            "internal_ratio": 0.071,
+            "conn_error_rate": 0.0354
+          }
+        },
+        {
+          "record_ref": "NET-A-00134",
+          "reconstruction_error": 16111.27637,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 299.264,
+            "src_bytes": 2497022.5,
+            "dst_bytes": 14920.2,
+            "packet_count": 743.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 4.12,
+            "avg_packet_size": 1092.82,
+            "internal_ratio": 0.188,
+            "conn_error_rate": 0.0566
+          }
+        },
+        {
+          "record_ref": "NET-A-00150",
+          "reconstruction_error": 15461.96289,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 179.039,
+            "src_bytes": 2434522.4,
+            "dst_bytes": 7633.8,
+            "packet_count": 742.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 4.35,
+            "avg_packet_size": 1367.38,
+            "internal_ratio": 0.191,
+            "conn_error_rate": 0.0467
+          }
+        },
+        {
+          "record_ref": "NET-A-00246",
+          "reconstruction_error": 14924.15625,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 127.774,
+            "src_bytes": 2431678.3,
+            "dst_bytes": 17257.8,
+            "packet_count": 631.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.07,
+            "avg_packet_size": 1315.03,
+            "internal_ratio": 0.226,
+            "conn_error_rate": 0.029
+          }
+        },
+        {
+          "record_ref": "NET-A-00062",
+          "reconstruction_error": 13605.30273,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 103.187,
+            "src_bytes": 2270482.2,
+            "dst_bytes": 3161.3,
+            "packet_count": 717.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.29,
+            "avg_packet_size": 1217.49,
+            "internal_ratio": 0.217,
+            "conn_error_rate": 0.0767
+          }
+        },
+        {
+          "record_ref": "NET-A-00102",
+          "reconstruction_error": 13458.9668,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 390.265,
+            "src_bytes": 2257335.5,
+            "dst_bytes": 4879.9,
+            "packet_count": 730.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.62,
+            "avg_packet_size": 1096.78,
+            "internal_ratio": 0.2,
+            "conn_error_rate": 0.049
+          }
+        },
+        {
+          "record_ref": "NET-A-00110",
+          "reconstruction_error": 12925.87012,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 106.579,
+            "src_bytes": 2251206.8,
+            "dst_bytes": 6780.3,
+            "packet_count": 606.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 0.73,
+            "avg_packet_size": 1293.92,
+            "internal_ratio": 0.043,
+            "conn_error_rate": 0.0821
+          }
+        },
+        {
+          "record_ref": "NET-A-00238",
+          "reconstruction_error": 12407.90039,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 294.336,
+            "src_bytes": 2253376.7,
+            "dst_bytes": 17558.3,
+            "packet_count": 502.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 0.58,
+            "avg_packet_size": 1412.13,
+            "internal_ratio": 0.009,
+            "conn_error_rate": 0.0269
+          }
+        },
+        {
+          "record_ref": "NET-A-00094",
+          "reconstruction_error": 11661.71094,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 361.675,
+            "src_bytes": 2158464.6,
+            "dst_bytes": 10376.2,
+            "packet_count": 559.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.48,
+            "avg_packet_size": 1293.37,
+            "internal_ratio": 0.113,
+            "conn_error_rate": 0.1304
+          }
+        },
+        {
+          "record_ref": "NET-A-00142",
+          "reconstruction_error": 11351.95996,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 86.688,
+            "src_bytes": 2128490.1,
+            "dst_bytes": 10657.5,
+            "packet_count": 519.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 0.57,
+            "avg_packet_size": 1290.55,
+            "internal_ratio": 0.167,
+            "conn_error_rate": 0.0467
+          }
+        },
+        {
+          "record_ref": "NET-A-00358",
+          "reconstruction_error": 10071.97266,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 339.591,
+            "src_bytes": 1994645.8,
+            "dst_bytes": 4943.0,
+            "packet_count": 540.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 4.3,
+            "avg_packet_size": 1168.98,
+            "internal_ratio": 0.234,
+            "conn_error_rate": 0.044
+          }
+        },
+        {
+          "record_ref": "NET-A-00310",
+          "reconstruction_error": 10020.96289,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 249.776,
+            "src_bytes": 2004638.1,
+            "dst_bytes": 15848.3,
+            "packet_count": 511.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.74,
+            "avg_packet_size": 1306.77,
+            "internal_ratio": 0.028,
+            "conn_error_rate": 0.0923
+          }
+        },
+        {
+          "record_ref": "NET-A-00186",
+          "reconstruction_error": 9909.79102,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 209.927,
+            "src_bytes": 1993770.0,
+            "dst_bytes": 16121.2,
+            "packet_count": 501.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 4.41,
+            "avg_packet_size": 1257.52,
+            "internal_ratio": 0.082,
+            "conn_error_rate": 0.0594
+          }
+        },
+        {
+          "record_ref": "NET-A-00250",
+          "reconstruction_error": 9677.46094,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 64.402,
+            "src_bytes": 1919590.9,
+            "dst_bytes": 3800.7,
+            "packet_count": 596.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.45,
+            "avg_packet_size": 1282.28,
+            "internal_ratio": 0.004,
+            "conn_error_rate": 0.0751
+          }
+        },
+        {
+          "record_ref": "NET-A-00202",
+          "reconstruction_error": 9182.71582,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 231.92,
+            "src_bytes": 1878919.5,
+            "dst_bytes": 7406.6,
+            "packet_count": 579.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 4.42,
+            "avg_packet_size": 1088.36,
+            "internal_ratio": 0.189,
+            "conn_error_rate": 0.0727
+          }
+        },
+        {
+          "record_ref": "NET-A-00254",
+          "reconstruction_error": 8915.88574,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 277.863,
+            "src_bytes": 1893363.8,
+            "dst_bytes": 14726.5,
+            "packet_count": 485.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 0.8,
+            "avg_packet_size": 1415.96,
+            "internal_ratio": 0.052,
+            "conn_error_rate": 0.098
+          }
+        },
+        {
+          "record_ref": "NET-A-00294",
+          "reconstruction_error": 8853.07227,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 167.289,
+            "src_bytes": 1849367.3,
+            "dst_bytes": 9030.3,
+            "packet_count": 561.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 1.5,
+            "avg_packet_size": 1267.72,
+            "internal_ratio": 0.199,
+            "conn_error_rate": 0.04
+          }
+        },
+        {
+          "record_ref": "NET-A-00034",
+          "reconstruction_error": 8514.10254,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 327.849,
+            "src_bytes": 1775285.5,
+            "dst_bytes": 9093.6,
+            "packet_count": 641.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 3.96,
+            "avg_packet_size": 1136.57,
+            "internal_ratio": 0.177,
+            "conn_error_rate": 0.1349
+          }
+        },
+        {
+          "record_ref": "NET-A-00282",
+          "reconstruction_error": 8114.59619,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 92.394,
+            "src_bytes": 1780435.5,
+            "dst_bytes": 10348.9,
+            "packet_count": 509.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.68,
+            "avg_packet_size": 1449.75,
+            "internal_ratio": 0.014,
+            "conn_error_rate": 0.0689
+          }
+        },
+        {
+          "record_ref": "NET-A-00182",
+          "reconstruction_error": 7878.21582,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 138.133,
+            "src_bytes": 1670565.7,
+            "dst_bytes": 12777.1,
+            "packet_count": 697.2,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.19,
+            "avg_packet_size": 1263.42,
+            "internal_ratio": 0.241,
+            "conn_error_rate": 0.0616
+          }
+        },
+        {
+          "record_ref": "NET-A-00322",
+          "reconstruction_error": 7319.12988,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 310.983,
+            "src_bytes": 1684822.1,
+            "dst_bytes": 6864.7,
+            "packet_count": 511.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.24,
+            "avg_packet_size": 1052.36,
+            "internal_ratio": 0.159,
+            "conn_error_rate": 0.0974
+          }
+        },
+        {
+          "record_ref": "NET-A-00042",
+          "reconstruction_error": 7022.59863,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 279.345,
+            "src_bytes": 1600233.8,
+            "dst_bytes": 11712.1,
+            "packet_count": 618.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 1.0,
+            "hour_of_day": 1.55,
+            "avg_packet_size": 1386.48,
+            "internal_ratio": 0.196,
+            "conn_error_rate": 0.1363
+          }
+        },
+        {
+          "record_ref": "NET-A-00330",
+          "reconstruction_error": 6786.16016,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 258.673,
+            "src_bytes": 1586615.9,
+            "dst_bytes": 15995.4,
+            "packet_count": 583.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.3,
+            "avg_packet_size": 1086.63,
+            "internal_ratio": 0.151,
+            "conn_error_rate": 0.1402
+          }
+        },
+        {
+          "record_ref": "NET-A-00338",
+          "reconstruction_error": 6763.98438,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 146.781,
+            "src_bytes": 1589897.2,
+            "dst_bytes": 15359.1,
+            "packet_count": 569.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.95,
+            "avg_packet_size": 1250.56,
+            "internal_ratio": 0.161,
+            "conn_error_rate": 0.0636
+          }
+        },
+        {
+          "record_ref": "NET-A-00114",
+          "reconstruction_error": 6409.5625,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 82.804,
+            "src_bytes": 1600476.8,
+            "dst_bytes": 5104.5,
+            "packet_count": 395.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.25,
+            "avg_packet_size": 1416.49,
+            "internal_ratio": 0.148,
+            "conn_error_rate": 0.0315
+          }
+        },
+        {
+          "record_ref": "NET-A-00326",
+          "reconstruction_error": 6170.98535,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 398.804,
+            "src_bytes": 1543669.9,
+            "dst_bytes": 5529.8,
+            "packet_count": 491.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.31,
+            "avg_packet_size": 1410.1,
+            "internal_ratio": 0.222,
+            "conn_error_rate": 0.1195
+          }
+        },
+        {
+          "record_ref": "NET-A-00046",
+          "reconstruction_error": 5483.02441,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 285.525,
+            "src_bytes": 1403461.4,
+            "dst_bytes": 2361.8,
+            "packet_count": 558.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.14,
+            "avg_packet_size": 1175.05,
+            "internal_ratio": 0.003,
+            "conn_error_rate": 0.0835
+          }
+        },
+        {
+          "record_ref": "NET-N-00504",
+          "reconstruction_error": 0.38119,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 11.405,
+            "src_bytes": 6445.4,
+            "dst_bytes": 9423.9,
+            "packet_count": 37.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 15.29,
+            "avg_packet_size": 265.47,
+            "internal_ratio": 0.901,
+            "conn_error_rate": 0.0333
+          }
+        },
+        {
+          "record_ref": "NET-N-02395",
+          "reconstruction_error": 0.42627,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 10.398,
+            "src_bytes": 7754.9,
+            "dst_bytes": 13516.9,
+            "packet_count": 35.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 5.0,
+            "hour_of_day": 8.37,
+            "avg_packet_size": 373.91,
+            "internal_ratio": 0.742,
+            "conn_error_rate": 0.0188
+          }
+        },
+        {
+          "record_ref": "NET-N-01996",
+          "reconstruction_error": 0.30927,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 4.004,
+            "src_bytes": 9917.2,
+            "dst_bytes": 29044.3,
+            "packet_count": 42.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 14.42,
+            "avg_packet_size": 511.31,
+            "internal_ratio": 0.875,
+            "conn_error_rate": 0.0038
+          }
+        },
+        {
+          "record_ref": "NET-N-02434",
+          "reconstruction_error": 0.52522,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.449,
+            "src_bytes": 6088.1,
+            "dst_bytes": 15963.1,
+            "packet_count": 37.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 9.07,
+            "avg_packet_size": 372.8,
+            "internal_ratio": 0.823,
+            "conn_error_rate": 0.0033
+          }
+        },
+        {
+          "record_ref": "NET-N-03072",
+          "reconstruction_error": 0.47842,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.047,
+            "src_bytes": 9244.5,
+            "dst_bytes": 14208.9,
+            "packet_count": 34.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 16.98,
+            "avg_packet_size": 426.02,
+            "internal_ratio": 0.89,
+            "conn_error_rate": 0.1535
+          }
+        },
+        {
+          "record_ref": "NET-N-01958",
+          "reconstruction_error": 0.50936,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 6.551,
+            "src_bytes": 4963.3,
+            "dst_bytes": 18597.1,
+            "packet_count": 32.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 5.0,
+            "hour_of_day": 20.83,
+            "avg_packet_size": 419.79,
+            "internal_ratio": 0.593,
+            "conn_error_rate": 0.0522
+          }
+        },
+        {
+          "record_ref": "NET-N-01384",
+          "reconstruction_error": 0.13385,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 2.277,
+            "src_bytes": 4166.7,
+            "dst_bytes": 7240.8,
+            "packet_count": 27.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 17.71,
+            "avg_packet_size": 257.75,
+            "internal_ratio": 0.762,
+            "conn_error_rate": 0.0681
+          }
+        },
+        {
+          "record_ref": "NET-N-00894",
+          "reconstruction_error": 0.15184,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 10.209,
+            "src_bytes": 3454.2,
+            "dst_bytes": 3654.7,
+            "packet_count": 28.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 1.0,
+            "hour_of_day": 9.35,
+            "avg_packet_size": 228.85,
+            "internal_ratio": 0.61,
+            "conn_error_rate": 0.0301
+          }
+        },
+        {
+          "record_ref": "NET-N-00828",
+          "reconstruction_error": 0.1016,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 1.074,
+            "src_bytes": 5710.1,
+            "dst_bytes": 9807.1,
+            "packet_count": 31.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 13.76,
+            "avg_packet_size": 491.45,
+            "internal_ratio": 0.664,
+            "conn_error_rate": 0.056
+          }
+        },
+        {
+          "record_ref": "NET-N-02523",
+          "reconstruction_error": 0.09313,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 5.834,
+            "src_bytes": 7095.4,
+            "dst_bytes": 17840.1,
+            "packet_count": 30.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 13.82,
+            "avg_packet_size": 427.12,
+            "internal_ratio": 0.878,
+            "conn_error_rate": 0.0547
+          }
+        },
+        {
+          "record_ref": "NET-N-03390",
+          "reconstruction_error": 0.66534,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 7.068,
+            "src_bytes": 11233.5,
+            "dst_bytes": 14086.3,
+            "packet_count": 25.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 12.31,
+            "avg_packet_size": 645.44,
+            "internal_ratio": 0.647,
+            "conn_error_rate": 0.0549
+          }
+        },
+        {
+          "record_ref": "NET-N-03365",
+          "reconstruction_error": 0.39776,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 7.167,
+            "src_bytes": 7916.4,
+            "dst_bytes": 16712.4,
+            "packet_count": 40.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 17.42,
+            "avg_packet_size": 305.73,
+            "internal_ratio": 0.762,
+            "conn_error_rate": 0.0802
+          }
+        },
+        {
+          "record_ref": "NET-N-03303",
+          "reconstruction_error": 0.10719,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.441,
+            "src_bytes": 7026.7,
+            "dst_bytes": 11206.8,
+            "packet_count": 29.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 5.45,
+            "avg_packet_size": 497.63,
+            "internal_ratio": 0.832,
+            "conn_error_rate": 0.0394
+          }
+        },
+        {
+          "record_ref": "NET-N-00652",
+          "reconstruction_error": 0.07717,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 2.621,
+            "src_bytes": 6026.8,
+            "dst_bytes": 10159.3,
+            "packet_count": 34.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 15.25,
+            "avg_packet_size": 297.36,
+            "internal_ratio": 0.763,
+            "conn_error_rate": 0.046
+          }
+        },
+        {
+          "record_ref": "NET-N-00172",
+          "reconstruction_error": 0.90989,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 10.917,
+            "src_bytes": 6845.5,
+            "dst_bytes": 14592.0,
+            "packet_count": 26.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 10.44,
+            "avg_packet_size": 666.55,
+            "internal_ratio": 0.565,
+            "conn_error_rate": 0.0368
+          }
+        }
+      ]
+    },
+    {
+      "name": "dropout_b8",
+      "experiment_type": "anomaly_sparse",
+      "bottleneck_size": 8,
+      "sparsity_config": {
+        "dropout": 0.2,
+        "l1_lambda": 0.0
+      },
+      "parameter_count": 2034,
+      "threshold_value": 0.66583,
+      "threshold_method": "validation_normal_97th_percentile",
+      "metrics": {
+        "best_epoch": 42,
+        "val_normal_mse": 0.21304,
+        "test_normal_mse": 0.23041,
+        "test_anomaly_mse": 1901.47949,
+        "precision": 0.8654,
+        "recall": 1.0,
+        "f1": 0.9278,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "false_positive_rate": 0.0389,
+        "confusion": {
+          "tp": 180,
+          "fp": 28,
+          "tn": 692,
+          "fn": 0
+        },
+        "latent_near_zero_ratio": 0.0447,
+        "val_latent_near_zero_ratio": 0.0463
+      },
+      "train_seconds": 11.2958,
+      "inference_ms_per_sample": 0.001738,
+      "sample_records": [
+        {
+          "record_ref": "NET-A-00038",
+          "reconstruction_error": 25297.66211,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 301.083,
+            "src_bytes": 3387744.9,
+            "dst_bytes": 3227.6,
+            "packet_count": 740.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.84,
+            "avg_packet_size": 1452.54,
+            "internal_ratio": 0.187,
+            "conn_error_rate": 0.0361
+          }
+        },
+        {
+          "record_ref": "NET-A-00082",
+          "reconstruction_error": 16449.52344,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 158.151,
+            "src_bytes": 2717393.5,
+            "dst_bytes": 2653.1,
+            "packet_count": 732.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.11,
+            "avg_packet_size": 1297.47,
+            "internal_ratio": 0.066,
+            "conn_error_rate": 0.0615
+          }
+        },
+        {
+          "record_ref": "NET-A-00014",
+          "reconstruction_error": 15982.97363,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 314.809,
+            "src_bytes": 2705785.6,
+            "dst_bytes": 13742.2,
+            "packet_count": 684.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.03,
+            "avg_packet_size": 1340.01,
+            "internal_ratio": 0.033,
+            "conn_error_rate": 0.1363
+          }
+        },
+        {
+          "record_ref": "NET-A-00230",
+          "reconstruction_error": 14298.1123,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 311.099,
+            "src_bytes": 2555517.1,
+            "dst_bytes": 10192.1,
+            "packet_count": 703.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.97,
+            "avg_packet_size": 1417.88,
+            "internal_ratio": 0.071,
+            "conn_error_rate": 0.0354
+          }
+        },
+        {
+          "record_ref": "NET-A-00134",
+          "reconstruction_error": 13607.7168,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 299.264,
+            "src_bytes": 2497022.5,
+            "dst_bytes": 14920.2,
+            "packet_count": 743.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 4.12,
+            "avg_packet_size": 1092.82,
+            "internal_ratio": 0.188,
+            "conn_error_rate": 0.0566
+          }
+        },
+        {
+          "record_ref": "NET-A-00150",
+          "reconstruction_error": 13174.20508,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 179.039,
+            "src_bytes": 2434522.4,
+            "dst_bytes": 7633.8,
+            "packet_count": 742.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 4.35,
+            "avg_packet_size": 1367.38,
+            "internal_ratio": 0.191,
+            "conn_error_rate": 0.0467
+          }
+        },
+        {
+          "record_ref": "NET-A-00246",
+          "reconstruction_error": 13101.19629,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 127.774,
+            "src_bytes": 2431678.3,
+            "dst_bytes": 17257.8,
+            "packet_count": 631.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.07,
+            "avg_packet_size": 1315.03,
+            "internal_ratio": 0.226,
+            "conn_error_rate": 0.029
+          }
+        },
+        {
+          "record_ref": "NET-A-00062",
+          "reconstruction_error": 11566.2373,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 103.187,
+            "src_bytes": 2270482.2,
+            "dst_bytes": 3161.3,
+            "packet_count": 717.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.29,
+            "avg_packet_size": 1217.49,
+            "internal_ratio": 0.217,
+            "conn_error_rate": 0.0767
+          }
+        },
+        {
+          "record_ref": "NET-A-00110",
+          "reconstruction_error": 11302.79004,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 106.579,
+            "src_bytes": 2251206.8,
+            "dst_bytes": 6780.3,
+            "packet_count": 606.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 0.73,
+            "avg_packet_size": 1293.92,
+            "internal_ratio": 0.043,
+            "conn_error_rate": 0.0821
+          }
+        },
+        {
+          "record_ref": "NET-A-00102",
+          "reconstruction_error": 11076.6416,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 390.265,
+            "src_bytes": 2257335.5,
+            "dst_bytes": 4879.9,
+            "packet_count": 730.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.62,
+            "avg_packet_size": 1096.78,
+            "internal_ratio": 0.2,
+            "conn_error_rate": 0.049
+          }
+        },
+        {
+          "record_ref": "NET-A-00238",
+          "reconstruction_error": 11024.79492,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 294.336,
+            "src_bytes": 2253376.7,
+            "dst_bytes": 17558.3,
+            "packet_count": 502.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 0.58,
+            "avg_packet_size": 1412.13,
+            "internal_ratio": 0.009,
+            "conn_error_rate": 0.0269
+          }
+        },
+        {
+          "record_ref": "NET-A-00142",
+          "reconstruction_error": 10080.87012,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 86.688,
+            "src_bytes": 2128490.1,
+            "dst_bytes": 10657.5,
+            "packet_count": 519.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 0.57,
+            "avg_packet_size": 1290.55,
+            "internal_ratio": 0.167,
+            "conn_error_rate": 0.0467
+          }
+        },
+        {
+          "record_ref": "NET-A-00094",
+          "reconstruction_error": 10075.36719,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 361.675,
+            "src_bytes": 2158464.6,
+            "dst_bytes": 10376.2,
+            "packet_count": 559.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.48,
+            "avg_packet_size": 1293.37,
+            "internal_ratio": 0.113,
+            "conn_error_rate": 0.1304
+          }
+        },
+        {
+          "record_ref": "NET-A-00310",
+          "reconstruction_error": 8745.27734,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 249.776,
+            "src_bytes": 2004638.1,
+            "dst_bytes": 15848.3,
+            "packet_count": 511.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.74,
+            "avg_packet_size": 1306.77,
+            "internal_ratio": 0.028,
+            "conn_error_rate": 0.0923
+          }
+        },
+        {
+          "record_ref": "NET-A-00186",
+          "reconstruction_error": 8693.44629,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 209.927,
+            "src_bytes": 1993770.0,
+            "dst_bytes": 16121.2,
+            "packet_count": 501.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 4.41,
+            "avg_packet_size": 1257.52,
+            "internal_ratio": 0.082,
+            "conn_error_rate": 0.0594
+          }
+        },
+        {
+          "record_ref": "NET-A-00358",
+          "reconstruction_error": 8634.31055,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 339.591,
+            "src_bytes": 1994645.8,
+            "dst_bytes": 4943.0,
+            "packet_count": 540.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 4.3,
+            "avg_packet_size": 1168.98,
+            "internal_ratio": 0.234,
+            "conn_error_rate": 0.044
+          }
+        },
+        {
+          "record_ref": "NET-A-00250",
+          "reconstruction_error": 8310.28516,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 64.402,
+            "src_bytes": 1919590.9,
+            "dst_bytes": 3800.7,
+            "packet_count": 596.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.45,
+            "avg_packet_size": 1282.28,
+            "internal_ratio": 0.004,
+            "conn_error_rate": 0.0751
+          }
+        },
+        {
+          "record_ref": "NET-A-00254",
+          "reconstruction_error": 7773.77441,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 277.863,
+            "src_bytes": 1893363.8,
+            "dst_bytes": 14726.5,
+            "packet_count": 485.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 0.8,
+            "avg_packet_size": 1415.96,
+            "internal_ratio": 0.052,
+            "conn_error_rate": 0.098
+          }
+        },
+        {
+          "record_ref": "NET-A-00202",
+          "reconstruction_error": 7733.97021,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 231.92,
+            "src_bytes": 1878919.5,
+            "dst_bytes": 7406.6,
+            "packet_count": 579.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 4.42,
+            "avg_packet_size": 1088.36,
+            "internal_ratio": 0.189,
+            "conn_error_rate": 0.0727
+          }
+        },
+        {
+          "record_ref": "NET-A-00294",
+          "reconstruction_error": 7545.21631,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 167.289,
+            "src_bytes": 1849367.3,
+            "dst_bytes": 9030.3,
+            "packet_count": 561.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 1.5,
+            "avg_packet_size": 1267.72,
+            "internal_ratio": 0.199,
+            "conn_error_rate": 0.04
+          }
+        },
+        {
+          "record_ref": "NET-A-00282",
+          "reconstruction_error": 7073.25928,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 92.394,
+            "src_bytes": 1780435.5,
+            "dst_bytes": 10348.9,
+            "packet_count": 509.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.68,
+            "avg_packet_size": 1449.75,
+            "internal_ratio": 0.014,
+            "conn_error_rate": 0.0689
+          }
+        },
+        {
+          "record_ref": "NET-A-00034",
+          "reconstruction_error": 6856.0835,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 327.849,
+            "src_bytes": 1775285.5,
+            "dst_bytes": 9093.6,
+            "packet_count": 641.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 3.96,
+            "avg_packet_size": 1136.57,
+            "internal_ratio": 0.177,
+            "conn_error_rate": 0.1349
+          }
+        },
+        {
+          "record_ref": "NET-A-00182",
+          "reconstruction_error": 6268.37158,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 138.133,
+            "src_bytes": 1670565.7,
+            "dst_bytes": 12777.1,
+            "packet_count": 697.2,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.19,
+            "avg_packet_size": 1263.42,
+            "internal_ratio": 0.241,
+            "conn_error_rate": 0.0616
+          }
+        },
+        {
+          "record_ref": "NET-A-00322",
+          "reconstruction_error": 6127.45801,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 310.983,
+            "src_bytes": 1684822.1,
+            "dst_bytes": 6864.7,
+            "packet_count": 511.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.24,
+            "avg_packet_size": 1052.36,
+            "internal_ratio": 0.159,
+            "conn_error_rate": 0.0974
+          }
+        },
+        {
+          "record_ref": "NET-A-00114",
+          "reconstruction_error": 5712.11377,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 82.804,
+            "src_bytes": 1600476.8,
+            "dst_bytes": 5104.5,
+            "packet_count": 395.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.25,
+            "avg_packet_size": 1416.49,
+            "internal_ratio": 0.148,
+            "conn_error_rate": 0.0315
+          }
+        },
+        {
+          "record_ref": "NET-A-00042",
+          "reconstruction_error": 5612.56348,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 279.345,
+            "src_bytes": 1600233.8,
+            "dst_bytes": 11712.1,
+            "packet_count": 618.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 1.0,
+            "hour_of_day": 1.55,
+            "avg_packet_size": 1386.48,
+            "internal_ratio": 0.196,
+            "conn_error_rate": 0.1363
+          }
+        },
+        {
+          "record_ref": "NET-A-00338",
+          "reconstruction_error": 5594.10693,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 146.781,
+            "src_bytes": 1589897.2,
+            "dst_bytes": 15359.1,
+            "packet_count": 569.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.95,
+            "avg_packet_size": 1250.56,
+            "internal_ratio": 0.161,
+            "conn_error_rate": 0.0636
+          }
+        },
+        {
+          "record_ref": "NET-A-00330",
+          "reconstruction_error": 5475.09766,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 258.673,
+            "src_bytes": 1586615.9,
+            "dst_bytes": 15995.4,
+            "packet_count": 583.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.3,
+            "avg_packet_size": 1086.63,
+            "internal_ratio": 0.151,
+            "conn_error_rate": 0.1402
+          }
+        },
+        {
+          "record_ref": "NET-A-00326",
+          "reconstruction_error": 5124.95557,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 398.804,
+            "src_bytes": 1543669.9,
+            "dst_bytes": 5529.8,
+            "packet_count": 491.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.31,
+            "avg_packet_size": 1410.1,
+            "internal_ratio": 0.222,
+            "conn_error_rate": 0.1195
+          }
+        },
+        {
+          "record_ref": "NET-A-00046",
+          "reconstruction_error": 4321.8623,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 285.525,
+            "src_bytes": 1403461.4,
+            "dst_bytes": 2361.8,
+            "packet_count": 558.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.14,
+            "avg_packet_size": 1175.05,
+            "internal_ratio": 0.003,
+            "conn_error_rate": 0.0835
+          }
+        },
+        {
+          "record_ref": "NET-N-00504",
+          "reconstruction_error": 0.0667,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 11.405,
+            "src_bytes": 6445.4,
+            "dst_bytes": 9423.9,
+            "packet_count": 37.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 15.29,
+            "avg_packet_size": 265.47,
+            "internal_ratio": 0.901,
+            "conn_error_rate": 0.0333
+          }
+        },
+        {
+          "record_ref": "NET-N-02395",
+          "reconstruction_error": 0.06777,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 10.398,
+            "src_bytes": 7754.9,
+            "dst_bytes": 13516.9,
+            "packet_count": 35.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 5.0,
+            "hour_of_day": 8.37,
+            "avg_packet_size": 373.91,
+            "internal_ratio": 0.742,
+            "conn_error_rate": 0.0188
+          }
+        },
+        {
+          "record_ref": "NET-N-01996",
+          "reconstruction_error": 0.30209,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 4.004,
+            "src_bytes": 9917.2,
+            "dst_bytes": 29044.3,
+            "packet_count": 42.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 14.42,
+            "avg_packet_size": 511.31,
+            "internal_ratio": 0.875,
+            "conn_error_rate": 0.0038
+          }
+        },
+        {
+          "record_ref": "NET-N-02434",
+          "reconstruction_error": 0.1903,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.449,
+            "src_bytes": 6088.1,
+            "dst_bytes": 15963.1,
+            "packet_count": 37.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 9.07,
+            "avg_packet_size": 372.8,
+            "internal_ratio": 0.823,
+            "conn_error_rate": 0.0033
+          }
+        },
+        {
+          "record_ref": "NET-N-03072",
+          "reconstruction_error": 0.11688,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.047,
+            "src_bytes": 9244.5,
+            "dst_bytes": 14208.9,
+            "packet_count": 34.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 16.98,
+            "avg_packet_size": 426.02,
+            "internal_ratio": 0.89,
+            "conn_error_rate": 0.1535
+          }
+        },
+        {
+          "record_ref": "NET-N-01958",
+          "reconstruction_error": 0.55737,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 6.551,
+            "src_bytes": 4963.3,
+            "dst_bytes": 18597.1,
+            "packet_count": 32.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 5.0,
+            "hour_of_day": 20.83,
+            "avg_packet_size": 419.79,
+            "internal_ratio": 0.593,
+            "conn_error_rate": 0.0522
+          }
+        },
+        {
+          "record_ref": "NET-N-01384",
+          "reconstruction_error": 0.16183,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 2.277,
+            "src_bytes": 4166.7,
+            "dst_bytes": 7240.8,
+            "packet_count": 27.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 17.71,
+            "avg_packet_size": 257.75,
+            "internal_ratio": 0.762,
+            "conn_error_rate": 0.0681
+          }
+        },
+        {
+          "record_ref": "NET-N-00894",
+          "reconstruction_error": 0.17099,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 10.209,
+            "src_bytes": 3454.2,
+            "dst_bytes": 3654.7,
+            "packet_count": 28.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 1.0,
+            "hour_of_day": 9.35,
+            "avg_packet_size": 228.85,
+            "internal_ratio": 0.61,
+            "conn_error_rate": 0.0301
+          }
+        },
+        {
+          "record_ref": "NET-N-00828",
+          "reconstruction_error": 0.0762,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 1.074,
+            "src_bytes": 5710.1,
+            "dst_bytes": 9807.1,
+            "packet_count": 31.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 13.76,
+            "avg_packet_size": 491.45,
+            "internal_ratio": 0.664,
+            "conn_error_rate": 0.056
+          }
+        },
+        {
+          "record_ref": "NET-N-02523",
+          "reconstruction_error": 0.08384,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 5.834,
+            "src_bytes": 7095.4,
+            "dst_bytes": 17840.1,
+            "packet_count": 30.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 13.82,
+            "avg_packet_size": 427.12,
+            "internal_ratio": 0.878,
+            "conn_error_rate": 0.0547
+          }
+        },
+        {
+          "record_ref": "NET-N-01683",
+          "reconstruction_error": 0.21442,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 13.056,
+            "src_bytes": 3003.8,
+            "dst_bytes": 7363.7,
+            "packet_count": 29.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 10.7,
+            "avg_packet_size": 279.58,
+            "internal_ratio": 0.732,
+            "conn_error_rate": 0.2351
+          }
+        },
+        {
+          "record_ref": "NET-N-03390",
+          "reconstruction_error": 0.09113,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 7.068,
+            "src_bytes": 11233.5,
+            "dst_bytes": 14086.3,
+            "packet_count": 25.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 12.31,
+            "avg_packet_size": 645.44,
+            "internal_ratio": 0.647,
+            "conn_error_rate": 0.0549
+          }
+        },
+        {
+          "record_ref": "NET-N-03365",
+          "reconstruction_error": 0.14948,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 7.167,
+            "src_bytes": 7916.4,
+            "dst_bytes": 16712.4,
+            "packet_count": 40.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 17.42,
+            "avg_packet_size": 305.73,
+            "internal_ratio": 0.762,
+            "conn_error_rate": 0.0802
+          }
+        },
+        {
+          "record_ref": "NET-N-03303",
+          "reconstruction_error": 0.33183,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.441,
+            "src_bytes": 7026.7,
+            "dst_bytes": 11206.8,
+            "packet_count": 29.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 5.45,
+            "avg_packet_size": 497.63,
+            "internal_ratio": 0.832,
+            "conn_error_rate": 0.0394
+          }
+        },
+        {
+          "record_ref": "NET-N-00652",
+          "reconstruction_error": 0.05488,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 2.621,
+            "src_bytes": 6026.8,
+            "dst_bytes": 10159.3,
+            "packet_count": 34.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 15.25,
+            "avg_packet_size": 297.36,
+            "internal_ratio": 0.763,
+            "conn_error_rate": 0.046
+          }
+        }
+      ]
+    },
+    {
+      "name": "sparse_l1_b8",
+      "experiment_type": "anomaly_sparse",
+      "bottleneck_size": 8,
+      "sparsity_config": {
+        "dropout": 0.0,
+        "l1_lambda": 0.01
+      },
+      "parameter_count": 2034,
+      "threshold_value": 0.10678,
+      "threshold_method": "validation_normal_97th_percentile",
+      "metrics": {
+        "best_epoch": 45,
+        "val_normal_mse": 0.0346,
+        "test_normal_mse": 0.04565,
+        "test_anomaly_mse": 1537.88696,
+        "precision": 0.8696,
+        "recall": 1.0,
+        "f1": 0.9302,
+        "roc_auc": 0.9991,
+        "pr_auc": 0.9959,
+        "false_positive_rate": 0.0375,
+        "confusion": {
+          "tp": 180,
+          "fp": 27,
+          "tn": 693,
+          "fn": 0
+        },
+        "latent_near_zero_ratio": 0.0411,
+        "val_latent_near_zero_ratio": 0.0415
+      },
+      "train_seconds": 11.5793,
+      "inference_ms_per_sample": 0.001433,
+      "sample_records": [
+        {
+          "record_ref": "NET-A-00038",
+          "reconstruction_error": 20708.40234,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 301.083,
+            "src_bytes": 3387744.9,
+            "dst_bytes": 3227.6,
+            "packet_count": 740.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.84,
+            "avg_packet_size": 1452.54,
+            "internal_ratio": 0.187,
+            "conn_error_rate": 0.0361
+          }
+        },
+        {
+          "record_ref": "NET-A-00082",
+          "reconstruction_error": 13469.80469,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 158.151,
+            "src_bytes": 2717393.5,
+            "dst_bytes": 2653.1,
+            "packet_count": 732.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.11,
+            "avg_packet_size": 1297.47,
+            "internal_ratio": 0.066,
+            "conn_error_rate": 0.0615
+          }
+        },
+        {
+          "record_ref": "NET-A-00014",
+          "reconstruction_error": 12942.18262,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 314.809,
+            "src_bytes": 2705785.6,
+            "dst_bytes": 13742.2,
+            "packet_count": 684.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.03,
+            "avg_packet_size": 1340.01,
+            "internal_ratio": 0.033,
+            "conn_error_rate": 0.1363
+          }
+        },
+        {
+          "record_ref": "NET-A-00230",
+          "reconstruction_error": 11574.85352,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 311.099,
+            "src_bytes": 2555517.1,
+            "dst_bytes": 10192.1,
+            "packet_count": 703.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.97,
+            "avg_packet_size": 1417.88,
+            "internal_ratio": 0.071,
+            "conn_error_rate": 0.0354
+          }
+        },
+        {
+          "record_ref": "NET-A-00134",
+          "reconstruction_error": 11021.35742,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 299.264,
+            "src_bytes": 2497022.5,
+            "dst_bytes": 14920.2,
+            "packet_count": 743.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 4.12,
+            "avg_packet_size": 1092.82,
+            "internal_ratio": 0.188,
+            "conn_error_rate": 0.0566
+          }
+        },
+        {
+          "record_ref": "NET-A-00150",
+          "reconstruction_error": 10759.75098,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 179.039,
+            "src_bytes": 2434522.4,
+            "dst_bytes": 7633.8,
+            "packet_count": 742.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 4.35,
+            "avg_packet_size": 1367.38,
+            "internal_ratio": 0.191,
+            "conn_error_rate": 0.0467
+          }
+        },
+        {
+          "record_ref": "NET-A-00246",
+          "reconstruction_error": 10730.0918,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 127.774,
+            "src_bytes": 2431678.3,
+            "dst_bytes": 17257.8,
+            "packet_count": 631.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 2.07,
+            "avg_packet_size": 1315.03,
+            "internal_ratio": 0.226,
+            "conn_error_rate": 0.029
+          }
+        },
+        {
+          "record_ref": "NET-A-00062",
+          "reconstruction_error": 9471.6543,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 103.187,
+            "src_bytes": 2270482.2,
+            "dst_bytes": 3161.3,
+            "packet_count": 717.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.29,
+            "avg_packet_size": 1217.49,
+            "internal_ratio": 0.217,
+            "conn_error_rate": 0.0767
+          }
+        },
+        {
+          "record_ref": "NET-A-00110",
+          "reconstruction_error": 9250.60547,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 106.579,
+            "src_bytes": 2251206.8,
+            "dst_bytes": 6780.3,
+            "packet_count": 606.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 0.73,
+            "avg_packet_size": 1293.92,
+            "internal_ratio": 0.043,
+            "conn_error_rate": 0.0821
+          }
+        },
+        {
+          "record_ref": "NET-A-00238",
+          "reconstruction_error": 8905.34277,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 294.336,
+            "src_bytes": 2253376.7,
+            "dst_bytes": 17558.3,
+            "packet_count": 502.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 0.58,
+            "avg_packet_size": 1412.13,
+            "internal_ratio": 0.009,
+            "conn_error_rate": 0.0269
+          }
+        },
+        {
+          "record_ref": "NET-A-00102",
+          "reconstruction_error": 8891.68652,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 390.265,
+            "src_bytes": 2257335.5,
+            "dst_bytes": 4879.9,
+            "packet_count": 730.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.62,
+            "avg_packet_size": 1096.78,
+            "internal_ratio": 0.2,
+            "conn_error_rate": 0.049
+          }
+        },
+        {
+          "record_ref": "NET-A-00142",
+          "reconstruction_error": 8272.16797,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 86.688,
+            "src_bytes": 2128490.1,
+            "dst_bytes": 10657.5,
+            "packet_count": 519.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 0.57,
+            "avg_packet_size": 1290.55,
+            "internal_ratio": 0.167,
+            "conn_error_rate": 0.0467
+          }
+        },
+        {
+          "record_ref": "NET-A-00094",
+          "reconstruction_error": 8074.96582,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 361.675,
+            "src_bytes": 2158464.6,
+            "dst_bytes": 10376.2,
+            "packet_count": 559.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.48,
+            "avg_packet_size": 1293.37,
+            "internal_ratio": 0.113,
+            "conn_error_rate": 0.1304
+          }
+        },
+        {
+          "record_ref": "NET-A-00310",
+          "reconstruction_error": 7046.91504,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 249.776,
+            "src_bytes": 2004638.1,
+            "dst_bytes": 15848.3,
+            "packet_count": 511.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.74,
+            "avg_packet_size": 1306.77,
+            "internal_ratio": 0.028,
+            "conn_error_rate": 0.0923
+          }
+        },
+        {
+          "record_ref": "NET-A-00186",
+          "reconstruction_error": 7037.2749,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 209.927,
+            "src_bytes": 1993770.0,
+            "dst_bytes": 16121.2,
+            "packet_count": 501.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 4.41,
+            "avg_packet_size": 1257.52,
+            "internal_ratio": 0.082,
+            "conn_error_rate": 0.0594
+          }
+        },
+        {
+          "record_ref": "NET-A-00358",
+          "reconstruction_error": 6928.8374,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 339.591,
+            "src_bytes": 1994645.8,
+            "dst_bytes": 4943.0,
+            "packet_count": 540.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 4.3,
+            "avg_packet_size": 1168.98,
+            "internal_ratio": 0.234,
+            "conn_error_rate": 0.044
+          }
+        },
+        {
+          "record_ref": "NET-A-00250",
+          "reconstruction_error": 6804.07324,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 64.402,
+            "src_bytes": 1919590.9,
+            "dst_bytes": 3800.7,
+            "packet_count": 596.4,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.45,
+            "avg_packet_size": 1282.28,
+            "internal_ratio": 0.004,
+            "conn_error_rate": 0.0751
+          }
+        },
+        {
+          "record_ref": "NET-A-00202",
+          "reconstruction_error": 6248.83887,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 231.92,
+            "src_bytes": 1878919.5,
+            "dst_bytes": 7406.6,
+            "packet_count": 579.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 4.42,
+            "avg_packet_size": 1088.36,
+            "internal_ratio": 0.189,
+            "conn_error_rate": 0.0727
+          }
+        },
+        {
+          "record_ref": "NET-A-00254",
+          "reconstruction_error": 6236.9541,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 277.863,
+            "src_bytes": 1893363.8,
+            "dst_bytes": 14726.5,
+            "packet_count": 485.1,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 0.8,
+            "avg_packet_size": 1415.96,
+            "internal_ratio": 0.052,
+            "conn_error_rate": 0.098
+          }
+        },
+        {
+          "record_ref": "NET-A-00294",
+          "reconstruction_error": 6130.79297,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 167.289,
+            "src_bytes": 1849367.3,
+            "dst_bytes": 9030.3,
+            "packet_count": 561.7,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 1.5,
+            "avg_packet_size": 1267.72,
+            "internal_ratio": 0.199,
+            "conn_error_rate": 0.04
+          }
+        },
+        {
+          "record_ref": "NET-A-00282",
+          "reconstruction_error": 5770.89941,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 92.394,
+            "src_bytes": 1780435.5,
+            "dst_bytes": 10348.9,
+            "packet_count": 509.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.68,
+            "avg_packet_size": 1449.75,
+            "internal_ratio": 0.014,
+            "conn_error_rate": 0.0689
+          }
+        },
+        {
+          "record_ref": "NET-A-00034",
+          "reconstruction_error": 5478.2124,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 327.849,
+            "src_bytes": 1775285.5,
+            "dst_bytes": 9093.6,
+            "packet_count": 641.5,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 3.96,
+            "avg_packet_size": 1136.57,
+            "internal_ratio": 0.177,
+            "conn_error_rate": 0.1349
+          }
+        },
+        {
+          "record_ref": "NET-A-00182",
+          "reconstruction_error": 5130.29736,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 138.133,
+            "src_bytes": 1670565.7,
+            "dst_bytes": 12777.1,
+            "packet_count": 697.2,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.19,
+            "avg_packet_size": 1263.42,
+            "internal_ratio": 0.241,
+            "conn_error_rate": 0.0616
+          }
+        },
+        {
+          "record_ref": "NET-A-00322",
+          "reconstruction_error": 4886.18213,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 310.983,
+            "src_bytes": 1684822.1,
+            "dst_bytes": 6864.7,
+            "packet_count": 511.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.24,
+            "avg_packet_size": 1052.36,
+            "internal_ratio": 0.159,
+            "conn_error_rate": 0.0974
+          }
+        },
+        {
+          "record_ref": "NET-A-00114",
+          "reconstruction_error": 4672.09277,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 82.804,
+            "src_bytes": 1600476.8,
+            "dst_bytes": 5104.5,
+            "packet_count": 395.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.25,
+            "avg_packet_size": 1416.49,
+            "internal_ratio": 0.148,
+            "conn_error_rate": 0.0315
+          }
+        },
+        {
+          "record_ref": "NET-A-00338",
+          "reconstruction_error": 4530.77246,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 146.781,
+            "src_bytes": 1589897.2,
+            "dst_bytes": 15359.1,
+            "packet_count": 569.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 1.95,
+            "avg_packet_size": 1250.56,
+            "internal_ratio": 0.161,
+            "conn_error_rate": 0.0636
+          }
+        },
+        {
+          "record_ref": "NET-A-00042",
+          "reconstruction_error": 4491.78369,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 279.345,
+            "src_bytes": 1600233.8,
+            "dst_bytes": 11712.1,
+            "packet_count": 618.8,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 1.0,
+            "hour_of_day": 1.55,
+            "avg_packet_size": 1386.48,
+            "internal_ratio": 0.196,
+            "conn_error_rate": 0.1363
+          }
+        },
+        {
+          "record_ref": "NET-A-00330",
+          "reconstruction_error": 4376.61279,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 258.673,
+            "src_bytes": 1586615.9,
+            "dst_bytes": 15995.4,
+            "packet_count": 583.9,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 3.3,
+            "avg_packet_size": 1086.63,
+            "internal_ratio": 0.151,
+            "conn_error_rate": 0.1402
+          }
+        },
+        {
+          "record_ref": "NET-A-00326",
+          "reconstruction_error": 4036.08936,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 398.804,
+            "src_bytes": 1543669.9,
+            "dst_bytes": 5529.8,
+            "packet_count": 491.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 2.31,
+            "avg_packet_size": 1410.1,
+            "internal_ratio": 0.222,
+            "conn_error_rate": 0.1195
+          }
+        },
+        {
+          "record_ref": "NET-A-00046",
+          "reconstruction_error": 3434.83643,
+          "is_flagged": true,
+          "ground_truth_label": "anomaly",
+          "feature_summary": {
+            "scenario": "outbound_spike",
+            "duration_sec": 285.525,
+            "src_bytes": 1403461.4,
+            "dst_bytes": 2361.8,
+            "packet_count": 558.6,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 1.14,
+            "avg_packet_size": 1175.05,
+            "internal_ratio": 0.003,
+            "conn_error_rate": 0.0835
+          }
+        },
+        {
+          "record_ref": "NET-N-00504",
+          "reconstruction_error": 0.00543,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 11.405,
+            "src_bytes": 6445.4,
+            "dst_bytes": 9423.9,
+            "packet_count": 37.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 15.29,
+            "avg_packet_size": 265.47,
+            "internal_ratio": 0.901,
+            "conn_error_rate": 0.0333
+          }
+        },
+        {
+          "record_ref": "NET-N-02395",
+          "reconstruction_error": 0.01313,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 10.398,
+            "src_bytes": 7754.9,
+            "dst_bytes": 13516.9,
+            "packet_count": 35.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 5.0,
+            "hour_of_day": 8.37,
+            "avg_packet_size": 373.91,
+            "internal_ratio": 0.742,
+            "conn_error_rate": 0.0188
+          }
+        },
+        {
+          "record_ref": "NET-N-01996",
+          "reconstruction_error": 0.01928,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 4.004,
+            "src_bytes": 9917.2,
+            "dst_bytes": 29044.3,
+            "packet_count": 42.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 14.42,
+            "avg_packet_size": 511.31,
+            "internal_ratio": 0.875,
+            "conn_error_rate": 0.0038
+          }
+        },
+        {
+          "record_ref": "NET-N-02434",
+          "reconstruction_error": 0.03279,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.449,
+            "src_bytes": 6088.1,
+            "dst_bytes": 15963.1,
+            "packet_count": 37.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 9.07,
+            "avg_packet_size": 372.8,
+            "internal_ratio": 0.823,
+            "conn_error_rate": 0.0033
+          }
+        },
+        {
+          "record_ref": "NET-N-03072",
+          "reconstruction_error": 0.01781,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.047,
+            "src_bytes": 9244.5,
+            "dst_bytes": 14208.9,
+            "packet_count": 34.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 16.98,
+            "avg_packet_size": 426.02,
+            "internal_ratio": 0.89,
+            "conn_error_rate": 0.1535
+          }
+        },
+        {
+          "record_ref": "NET-N-01958",
+          "reconstruction_error": 0.01207,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 6.551,
+            "src_bytes": 4963.3,
+            "dst_bytes": 18597.1,
+            "packet_count": 32.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 5.0,
+            "hour_of_day": 20.83,
+            "avg_packet_size": 419.79,
+            "internal_ratio": 0.593,
+            "conn_error_rate": 0.0522
+          }
+        },
+        {
+          "record_ref": "NET-N-01384",
+          "reconstruction_error": 0.00592,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 2.277,
+            "src_bytes": 4166.7,
+            "dst_bytes": 7240.8,
+            "packet_count": 27.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 17.71,
+            "avg_packet_size": 257.75,
+            "internal_ratio": 0.762,
+            "conn_error_rate": 0.0681
+          }
+        },
+        {
+          "record_ref": "NET-N-00894",
+          "reconstruction_error": 0.00533,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 10.209,
+            "src_bytes": 3454.2,
+            "dst_bytes": 3654.7,
+            "packet_count": 28.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 1.0,
+            "hour_of_day": 9.35,
+            "avg_packet_size": 228.85,
+            "internal_ratio": 0.61,
+            "conn_error_rate": 0.0301
+          }
+        },
+        {
+          "record_ref": "NET-N-00828",
+          "reconstruction_error": 0.02692,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 1.074,
+            "src_bytes": 5710.1,
+            "dst_bytes": 9807.1,
+            "packet_count": 31.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 13.76,
+            "avg_packet_size": 491.45,
+            "internal_ratio": 0.664,
+            "conn_error_rate": 0.056
+          }
+        },
+        {
+          "record_ref": "NET-N-02523",
+          "reconstruction_error": 0.01729,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 5.834,
+            "src_bytes": 7095.4,
+            "dst_bytes": 17840.1,
+            "packet_count": 30.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 13.82,
+            "avg_packet_size": 427.12,
+            "internal_ratio": 0.878,
+            "conn_error_rate": 0.0547
+          }
+        },
+        {
+          "record_ref": "NET-N-01683",
+          "reconstruction_error": 0.01043,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 13.056,
+            "src_bytes": 3003.8,
+            "dst_bytes": 7363.7,
+            "packet_count": 29.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 10.7,
+            "avg_packet_size": 279.58,
+            "internal_ratio": 0.732,
+            "conn_error_rate": 0.2351
+          }
+        },
+        {
+          "record_ref": "NET-N-03390",
+          "reconstruction_error": 0.00851,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 7.068,
+            "src_bytes": 11233.5,
+            "dst_bytes": 14086.3,
+            "packet_count": 25.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 12.31,
+            "avg_packet_size": 645.44,
+            "internal_ratio": 0.647,
+            "conn_error_rate": 0.0549
+          }
+        },
+        {
+          "record_ref": "NET-N-03365",
+          "reconstruction_error": 0.02372,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 7.167,
+            "src_bytes": 7916.4,
+            "dst_bytes": 16712.4,
+            "packet_count": 40.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 4.0,
+            "hour_of_day": 17.42,
+            "avg_packet_size": 305.73,
+            "internal_ratio": 0.762,
+            "conn_error_rate": 0.0802
+          }
+        },
+        {
+          "record_ref": "NET-N-03303",
+          "reconstruction_error": 0.00867,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 3.441,
+            "src_bytes": 7026.7,
+            "dst_bytes": 11206.8,
+            "packet_count": 29.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 3.0,
+            "hour_of_day": 5.45,
+            "avg_packet_size": 497.63,
+            "internal_ratio": 0.832,
+            "conn_error_rate": 0.0394
+          }
+        },
+        {
+          "record_ref": "NET-N-00652",
+          "reconstruction_error": 0.00718,
+          "is_flagged": false,
+          "ground_truth_label": "normal",
+          "feature_summary": {
+            "scenario": "normal",
+            "duration_sec": 2.621,
+            "src_bytes": 6026.8,
+            "dst_bytes": 10159.3,
+            "packet_count": 34.0,
+            "failed_logins": 0.0,
+            "unique_dst_ports": 2.0,
+            "hour_of_day": 15.25,
+            "avg_packet_size": 297.36,
+            "internal_ratio": 0.763,
+            "conn_error_rate": 0.046
+          }
+        }
+      ]
+    }
+  ]
+}
