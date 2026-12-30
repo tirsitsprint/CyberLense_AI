@@ -9,5 +9,7 @@ Do **not** commit private, confidential, or large raw datasets to this repositor
 
 | Dataset | Module | Status | Source & License | Notes |
 | --- | --- | --- | --- | --- |
-| `digits_autoencoder.csv` | Phase 1 (`ml/autoencoder_assignment/data/`) | Pending local copy | Assignment dataset | Learning exercise only — not cybersecurity data. |
-| Cybersecurity activity dataset | Phase 2 (`ml/anomaly_detection/`) | Candidate review | Public / synthetic TBD | See [docs/experiment-plan.md](../docs/experiment-plan.md). |
+| `digits_autoencoder.csv` | Phase 1 (`ml/autoencoder_assignment/data/`) | Generated locally (gitignored) | `sklearn.datasets.load_digits` fallback | Learning exercise only — not cybersecurity data. |
+| `synthetic_network_activity.csv` | Phase 2 (`data/sample/`) | Committed synthetic sample | Deterministic generator (`seed=42`) | Clean synthetic flows for testing & demos; not real-world traffic. |
+| `sample_vulnerabilities.csv` | Phase 3 & 5 (`data/sample/`) | Committed synthetic sample | Authored educational sample | 12 synthetic findings including one dependency (`SYN-VULN-008 -> SYN-VULN-007`). |
+| `knowledge_docs/*.md` | Phase 4 (`data/sample/knowledge_docs/`) | Committed sample corpus | Original educational Markdown guides | 4 defensive policy/IR/VM/anomaly guides for RAG grounding. |

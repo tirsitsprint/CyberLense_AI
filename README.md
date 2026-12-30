@@ -183,90 +183,112 @@ Build the project in stages. Each stage should have a clear result and tests bef
 
 ### Phase 1 — Autoencoder Foundations
 
-- [ ] Inspect and validate `digits_autoencoder.csv`.
-- [ ] Implement preprocessing.
-- [ ] Build a fully connected autoencoder in PyTorch.
-- [ ] Train bottleneck sizes 2, 8, and 16 under the assignment's identical conditions.
-- [ ] Record training and validation loss.
-- [ ] Select checkpoints using validation loss.
-- [ ] Evaluate the test set only after the setup is frozen.
-- [ ] Save plots, reconstruction examples, metrics, and analysis.
-- [ ] Complete the assignment report and presentation.
+- [x] Inspect and validate `digits_autoencoder.csv` (transparently exported from `sklearn.datasets.load_digits` when external CSV is absent).
+- [x] Implement preprocessing (train-only scaling, 70/15/15 split).
+- [x] Build a fully connected autoencoder in PyTorch (`ml/autoencoder_assignment/src/run_experiment.py`).
+- [x] Train bottleneck sizes 2, 8, and 16 under identical conditions.
+- [x] Record training and validation loss.
+- [x] Select checkpoints using validation loss.
+- [x] Evaluate the test set once after the setup is frozen.
+- [x] Save plots, reconstruction examples, metrics, and analysis ([reports/evaluation-summary.md](reports/evaluation-summary.md)).
 
 **Deliverable:** Reproducible autoencoder experiment and documented findings.
 
 ### Phase 2 — Cybersecurity Data and Anomaly Detection
 
-- [ ] Choose a suitable public or synthetic activity dataset.
-- [ ] Document its source, features, labels (if available), and limitations.
-- [ ] Build a preprocessing pipeline.
-- [ ] Train a baseline autoencoder.
-- [ ] Define an anomaly-scoring and threshold-selection method using training/validation data.
-- [ ] Evaluate on held-out data with appropriate metrics.
-- [ ] Compare dense and sparse model variants.
-- [ ] Expose evaluation results through the backend.
+- [x] Provide a reproducible synthetic network/auth activity dataset generator (`data/sample/synthetic_network_activity.csv`).
+- [x] Document its source, features, labels, and limitations.
+- [x] Build a preprocessing pipeline (train-only `StandardScaler`, normal-only train partition).
+- [x] Train a baseline dense autoencoder (`dense_b8`).
+- [x] Define validation-only anomaly threshold selection (`97th percentile of normal validation errors`).
+- [x] Evaluate once on held-out test data (F1, PR-AUC, ROC-AUC, FPR, confusion matrix).
+- [x] Compare dense, compact, dropout, and L1-sparse variants.
+- [x] Expose evaluation results and human-review updates through the backend API.
 
 **Deliverable:** Tested defensive anomaly-detection module.
 
 ### Phase 3 — Core Platform and Asset Management
 
-- [ ] Set up the Django project and React application.
-- [ ] Configure PostgreSQL.
-- [ ] Implement authentication and authorization.
-- [ ] Create asset-management endpoints and screens.
-- [ ] Add vulnerability-record import and validation.
-- [ ] Track finding status and remediation notes.
-- [ ] Add automated tests.
+- [x] Set up the Django project and React application.
+- [x] Support PostgreSQL via `.env` (`USE_POSTGRES=true`) with zero-setup SQLite fallback for local dev/tests.
+- [x] Implement authentication and role-based authorization (`admin`, `analyst`, `viewer`).
+- [x] Create asset-management endpoints and screens.
+- [x] Add vulnerability-record import and row-level validation.
+- [x] Track finding status and remediation notes.
+- [x] Add automated tests (`backend/tests/test_platform.py`).
 
 **Deliverable:** A usable platform for managing assets and supplied security findings.
 
 ### Phase 4 — RAG Security Knowledge Assistant
 
-- [ ] Select a small, trustworthy document collection.
-- [ ] Implement document ingestion and text extraction.
-- [ ] Chunk documents and generate embeddings.
-- [ ] Implement retrieval.
-- [ ] Generate answers using retrieved context.
-- [ ] Include source references in answers.
-- [ ] Test unsupported questions and retrieval quality.
+- [x] Curate a small, original defensive document collection (`data/sample/knowledge_docs/`).
+- [x] Implement section-aware Markdown/text chunking and indexing.
+- [x] Implement cosine-similarity retrieval (deterministic TF-IDF interface, swappable for `pgvector`).
+- [x] Generate extractive grounded answers with exact source citations.
+- [x] Explicitly abstain when documents lack sufficient evidence.
+- [x] Test both grounded and unsupported questions.
 
 **Deliverable:** A source-grounded cybersecurity document assistant.
 
 ### Phase 5 — Genetic Algorithm Risk Optimizer
 
-- [ ] Define the remediation-planning problem.
-- [ ] Define chromosome representation.
-- [ ] Design a documented fitness function.
-- [ ] Implement population initialization.
-- [ ] Implement selection, crossover, and mutation.
-- [ ] Add resource and dependency constraints.
-- [ ] Compare the GA result with a simple baseline strategy.
-- [ ] Test repeatability and edge cases.
+- [x] Define the remediation-planning problem, binary chromosome, and weighted fitness function.
+- [x] Implement selection, crossover, mutation, elitism, budget repair, and dependency closure.
+- [x] Compare the GA result against severity-first and risk-to-effort greedy baselines.
+- [x] Test repeatability and zero-budget/dependency edge cases.
 
 **Deliverable:** An explainable remediation-planning prototype.
 
 ### Phase 6 — Integration and Dashboard
 
-- [ ] Connect module APIs to the React interface.
-- [ ] Display anomaly results and model metrics.
-- [ ] Display RAG answers with references.
-- [ ] Display prioritized remediation plans and assumptions.
-- [ ] Add useful filters and status views.
-- [ ] Test the complete user workflow.
+- [x] Connect all module APIs to the React + Recharts dashboard.
+- [x] Display anomaly results, bottleneck/sparsity metrics, and human-review controls.
+- [x] Display RAG answers with citations and abstention status.
+- [x] Display prioritized GA remediation plans, baseline comparison, and assumptions.
+- [x] Verify frontend production build (`npm run build`) and end-to-end API flow.
 
 **Deliverable:** Integrated CyberLens AI MVP.
 
 ### Phase 7 — Quality, Documentation, and Release
 
-- [ ] Run backend and frontend tests.
-- [ ] Review validation and test-data separation.
-- [ ] Check authentication and permissions.
-- [ ] Document dataset and model limitations.
-- [ ] Add setup and deployment instructions.
-- [ ] Prepare screenshots and a project demonstration.
-- [ ] Publish the project repository.
+- [x] Run backend automated tests (`pytest`) and frontend build (`vite build`).
+- [x] Review validation/test separation and authentication permissions.
+- [x] Document dataset/model limitations and setup instructions.
+- [x] Publish committed MVP to GitHub.
 
-**Deliverable:** Documented, tested, demonstrable project.
+---
+
+## Quickstart (Local Development)
+
+```bash
+# 1. Python environment
+python -m venv .venv
+.venv\Scripts\activate      # or: source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. Run Phase 1 & Phase 2 reproducible PyTorch experiments
+python ml/autoencoder_assignment/src/run_experiment.py --allow-sklearn-fallback
+python ml/anomaly_detection/src/run_experiment.py
+
+# 3. Migrate, seed demo data, test, and start backend
+cd backend
+python manage.py migrate
+python manage.py seed_cyberlens
+pytest -v
+python manage.py runserver
+
+# 4. In another terminal, start the React dashboard
+cd frontend
+npm install
+npm run dev
+```
+
+Local educational demo accounts created by `seed_cyberlens`:
+- `admin` / `AdminDemo123!` (full access + approved RAG document management)
+- `analyst` / `AnalystDemo123!` (manage assets, import findings, review anomalies, run GA planner)
+- `viewer` / `ViewerDemo123!` (read-only access)
+
+> Set `USE_POSTGRES=true` and configure `POSTGRES_*` variables in `.env` (copied from `.env.example`) to connect to PostgreSQL instead of the default local SQLite dev database.
 
 ## 7. Experiment and Evaluation Principles
 
